@@ -58,7 +58,7 @@ shoal_kmeans <- function(x, k,
                          n_runs = 10L, max_iter = 300L, tolerance = 1e-4,
                          seed = 1L) {
   rlang::check_required(k)
-  x <- check_numeric_matrix(x)
+  x <- check_numeric_matrix(x, min_cols = 1L)
   check_positive_integer(k)
   init <- rlang::arg_match(init)
   check_positive_integer(n_runs)
@@ -124,7 +124,7 @@ predict.shoal_kmeans <- function(object, newdata = NULL, ...) {
     return(object$cluster)
   }
 
-  newdata <- check_numeric_matrix(newdata, na_action = "error")
+  newdata <- check_numeric_matrix(newdata, na_action = "error", min_cols = 1L)
   check_newdata_columns(newdata, object$centroids)
 
   rust_nearest_centroid(newdata, object$centroids)

@@ -99,6 +99,18 @@ test_that("k = 1 and k = nrow(x) are both handled", {
   expect_lte(all_singletons$n_clusters, 10L)
 })
 
+test_that("one column is k-means as natural breaks, ties included", {
+  # sizes in blocks of equal value (ramet's size classes): k-means++ starts
+  # from distinct values, so each class holds one block
+  v <- log(rep(c(45, 90, 120)^2 / 1e4, c(2, 4, 6)))
+  fit <- shoal_kmeans(matrix(v), k = 3L, seed = 1L)
+  expect_equal(sort(as.numeric(fit$centroids)), sort(unique(v)))
+  expect_equal(sort(as.integer(fit$sizes)), c(2L, 4L, 6L))
+  expect_lt(fit$inertia, 1e-12)
+  expect_equal(predict(fit, matrix(v)), fit$cluster)
+  expect_equal(shoal_kmeans(data.frame(v = v), k = 3L, seed = 1L)$cluster, fit$cluster)
+})
+
 test_that("shoal_kmeans validates its inputs", {
   x <- as.matrix(iris[1:10, 1:4])
 
