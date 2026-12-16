@@ -1,6 +1,7 @@
 # `min_cols` is 2 for the clustering algorithms, where a one-column input is
 # almost always a mistake, and 1 where a single feature is a legitimate use
-# (a one-band raster for SLIC, a univariate energy distance).
+# (a one-band raster for SLIC, a univariate energy distance, k-means as
+# natural breaks on one variable).
 check_numeric_matrix <- function(x, na_action = c("drop", "error"),
                                  min_cols = 2L,
                                  arg = rlang::caller_arg(x),
