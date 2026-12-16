@@ -154,11 +154,11 @@ comparison <- merge(raw$summary, embedded$summary, by = "algorithm",
 comparison[order(-comparison$ari_umap), c("algorithm", "ari_raw", "ari_umap",
                                           "clusters_umap", "noise_umap")]
 #>         algorithm ari_raw ari_umap clusters_umap noise_umap
-#> 5 Ward (cut at 6)   0.446    0.712             6          0
-#> 2             GMM   0.468    0.612             6          0
-#> 4         k-means   0.529    0.549             6          0
-#> 1          DBSCAN   0.101    0.462             6         10
-#> 3         HDBSCAN   0.096    0.460             5          0
+#> 4         k-means   0.529    0.709             6          0
+#> 5 Ward (cut at 6)   0.446    0.709             6          0
+#> 2             GMM   0.468    0.702             6          0
+#> 1          DBSCAN   0.101    0.461             6          8
+#> 3         HDBSCAN   0.096    0.452             6          9
 ```
 
 The same layout serves as a canvas for both: on the left, each
@@ -201,18 +201,22 @@ hdb <- shoal_hdbscan(u, min_cluster_size = 100L, min_samples = 10L)
 table(cluster = hdb$cluster, truth, useNA = "ifany")
 #>        truth
 #> cluster red soil cotton crop grey soil damp grey soil vegetation stubble
-#>       1     1512           0        20              2                 63
-#>       2       15          11      1333            609                170
-#>       3        0           8         0              9                462
-#>       4        3         570         4              1                  8
-#>       5        3         114         1              5                  4
+#>    1        1510           0        20              2                 63
+#>    2          17          12      1322            609                169
+#>    3           0           8         0              9                464
+#>    4           3         113         1              5                  4
+#>    5           0         475         0              0                  4
+#>    6           3          86        15              1                  3
+#>    <NA>        0           9         0              0                  0
 #>        truth
 #> cluster very damp grey soil
-#>       1                   0
-#>       2                1476
-#>       3                  18
-#>       4                   0
-#>       5                  14
+#>    1                      0
+#>    2                   1476
+#>    3                     18
+#>    4                     14
+#>    5                      0
+#>    6                      0
+#>    <NA>                   0
 plot(hdb)
 ```
 

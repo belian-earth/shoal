@@ -216,11 +216,11 @@ original data, so it is chosen afresh.</p>
 <span><span class="va">comparison</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">comparison</span><span class="op">$</span><span class="va">ari_umap</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"algorithm"</span>, <span class="st">"ari_raw"</span>, <span class="st">"ari_umap"</span>,</span>
 <span>                                          <span class="st">"clusters_umap"</span>, <span class="st">"noise_umap"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;         algorithm ari_raw ari_umap clusters_umap noise_umap</span></span>
-<span><span class="co">#&gt; 5 Ward (cut at 6)   0.446    0.712             6          0</span></span>
-<span><span class="co">#&gt; 2             GMM   0.468    0.612             6          0</span></span>
-<span><span class="co">#&gt; 4         k-means   0.529    0.549             6          0</span></span>
-<span><span class="co">#&gt; 1          DBSCAN   0.101    0.462             6         10</span></span>
-<span><span class="co">#&gt; 3         HDBSCAN   0.096    0.460             5          0</span></span></code></pre></div>
+<span><span class="co">#&gt; 4         k-means   0.529    0.709             6          0</span></span>
+<span><span class="co">#&gt; 5 Ward (cut at 6)   0.446    0.709             6          0</span></span>
+<span><span class="co">#&gt; 2             GMM   0.468    0.702             6          0</span></span>
+<span><span class="co">#&gt; 1          DBSCAN   0.101    0.461             6          8</span></span>
+<span><span class="co">#&gt; 3         HDBSCAN   0.096    0.452             6          9</span></span></code></pre></div>
 <p>The same layout serves as a canvas for both: on the left, each
 algorithm’s clusters from the raw 36 dimensions, drawn at the UMAP
 coordinates; on the right, its clusters from the embedding itself.</p>
@@ -253,18 +253,22 @@ not a failure to see the structure.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span>cluster <span class="op">=</span> <span class="va">hdb</span><span class="op">$</span><span class="va">cluster</span>, <span class="va">truth</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        truth</span></span>
 <span><span class="co">#&gt; cluster red soil cotton crop grey soil damp grey soil vegetation stubble</span></span>
-<span><span class="co">#&gt;       1     1512           0        20              2                 63</span></span>
-<span><span class="co">#&gt;       2       15          11      1333            609                170</span></span>
-<span><span class="co">#&gt;       3        0           8         0              9                462</span></span>
-<span><span class="co">#&gt;       4        3         570         4              1                  8</span></span>
-<span><span class="co">#&gt;       5        3         114         1              5                  4</span></span>
+<span><span class="co">#&gt;    1        1510           0        20              2                 63</span></span>
+<span><span class="co">#&gt;    2          17          12      1322            609                169</span></span>
+<span><span class="co">#&gt;    3           0           8         0              9                464</span></span>
+<span><span class="co">#&gt;    4           3         113         1              5                  4</span></span>
+<span><span class="co">#&gt;    5           0         475         0              0                  4</span></span>
+<span><span class="co">#&gt;    6           3          86        15              1                  3</span></span>
+<span><span class="co">#&gt;    &lt;NA&gt;        0           9         0              0                  0</span></span>
 <span><span class="co">#&gt;        truth</span></span>
 <span><span class="co">#&gt; cluster very damp grey soil</span></span>
-<span><span class="co">#&gt;       1                   0</span></span>
-<span><span class="co">#&gt;       2                1476</span></span>
-<span><span class="co">#&gt;       3                  18</span></span>
-<span><span class="co">#&gt;       4                   0</span></span>
-<span><span class="co">#&gt;       5                  14</span></span>
+<span><span class="co">#&gt;    1                      0</span></span>
+<span><span class="co">#&gt;    2                   1476</span></span>
+<span><span class="co">#&gt;    3                     18</span></span>
+<span><span class="co">#&gt;    4                     14</span></span>
+<span><span class="co">#&gt;    5                      0</span></span>
+<span><span class="co">#&gt;    6                      0</span></span>
+<span><span class="co">#&gt;    &lt;NA&gt;                   0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">hdb</span><span class="op">)</span></span></code></pre></div>
 <p><img src="umap_files/figure-html/hdbscan-table-1.png" class="r-plt" alt="" width="672"></p>
 <p><strong>The model-based methods improved because their assumptions
