@@ -76,7 +76,10 @@ test_that("shoal_knn agrees with dbscan::kNN on Euclidean data", {
   # different order, so its ties can differ in the last bit and sort the
   # other way round. Distances must agree everywhere; ids are compared only at
   # positions whose distance is unique within the row, with one neighbour
-  # beyond k included so a tie across the boundary is seen too.
+  # beyond k included so a tie across the boundary is seen too. A tie is
+  # within 1e-12: shoal's own copies of one distance can differ in the last
+  # bit (sqrt(0.02) as ...093, ...096 and ...099 in one row), and macOS's
+  # dbscan sorted such a pair the other way.
   expect_same_neighbours <- function(x, k, query = NULL) {
     ours <- shoal_knn(x, k = k, query = query)
     theirs <- dbscan::kNN(x, k = k, query = query)
@@ -84,7 +87,7 @@ test_that("shoal_knn agrees with dbscan::kNN on Euclidean data", {
 
     wider <- shoal_knn(x, k = k + 1L, query = query)$dist
     unique_pos <- t(apply(wider, 1L, function(d) {
-      !(duplicated(d) | duplicated(d, fromLast = TRUE))
+      rowSums(abs(outer(d, d, "-")) <= 1e-12 * max(1, d)) == 1L
     }))[, seq_len(k), drop = FALSE]
     expect_identical(unname(ours$id)[unique_pos], unname(theirs$id)[unique_pos])
     # Most positions are untied, so the comparison has teeth.
