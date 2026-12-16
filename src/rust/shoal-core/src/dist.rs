@@ -37,7 +37,7 @@ impl Metric {
     }
 
     #[inline(always)]
-    pub(crate) fn compute(self, a: &[f64], b: &[f64]) -> f64 {
+    pub fn compute(self, a: &[f64], b: &[f64]) -> f64 {
         match self {
             Metric::Euclidean => a
                 .iter()

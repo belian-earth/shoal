@@ -562,14 +562,27 @@ version = "0.1.0"
 dependencies = [
  "evoc-core",
  "extendr-api",
+ "linfa",
+ "linfa-clustering",
+ "ndarray 0.16.1",
+ "ndarray 0.17.2",
+ "petal-clustering",
+ "petal-neighbors",
+ "rand_xoshiro",
+ "rayon",
+ "shoal-core",
+]
+
+[[package]]
+name = "shoal-core"
+version = "0.1.0"
+dependencies = [
  "kodama",
  "linfa",
  "linfa-clustering",
  "linfa-nn",
  "ndarray 0.16.1",
  "ndarray 0.17.2",
- "petal-clustering",
- "petal-neighbors",
  "rand",
  "rand_xoshiro",
  "rayon",

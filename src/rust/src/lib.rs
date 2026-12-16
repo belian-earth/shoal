@@ -4,21 +4,9 @@ use petal_clustering::{Dbscan, Fit, HDbscan};
 use petal_neighbors::distance::{Cosine, Euclidean};
 
 mod convert;
-mod dist;
-mod emeans;
-#[cfg(test)]
-#[rustfmt::skip]
-mod emeans_fixtures;
-mod energy;
 mod evoc;
-mod gmm;
-mod hclust;
-mod kdtree;
-mod kmeans;
-mod knn;
-mod metrics;
-mod slic;
 mod threads;
+use shoal_core::{dist, emeans, energy, gmm, hclust, kmeans, knn, metrics, slic};
 use convert::{
     assignment_vector, partial_labels_from_list, rmatrix_to_array2, rmatrix_to_array2_linfa,
 };

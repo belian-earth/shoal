@@ -19,6 +19,8 @@
 ^pkgdown$
 ^evoc-port$
 ^src/rust/evoc-core/target$
+^src/rust/shoal-core/target$
+^src/rust/shoal-core/Cargo.lock$
 ^inst/hex/shoalhex\.R$
 ^TODO\.md$
 ^DEVELOPMENT\.md$
