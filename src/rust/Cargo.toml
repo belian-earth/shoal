@@ -13,12 +13,10 @@ name = 'shoal'
 
 [dependencies]
 extendr-api = '0.8.1'
-kodama = '0.3'
+# The kernels, with no R in them (also a dependency of ramet's engine).
+shoal-core = { path = 'shoal-core' }
 linfa = { version = '0.8.1', default-features = false }
 linfa-clustering = { version = '0.8.1', default-features = false }
-# linfa's distance and sampler, so shoal's k-means++ start draws as linfa's.
-linfa-nn = '0.8.1'
-rand = '0.8'
 # petal-* are on ndarray 0.17 and linfa is on 0.16, so both are in the tree.
 # The alias keeps which is which explicit at every call site.
 ndarray = '0.17'

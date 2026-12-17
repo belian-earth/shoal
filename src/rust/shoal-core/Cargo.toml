@@ -1,0 +1,23 @@
+[package]
+name = 'shoal-core'
+version = '0.1.0'
+edition = '2021'
+rust-version = '1.81'
+publish = false
+description = "shoal's clustering and segmentation kernels, with no R in them"
+# The e-means port is MIT (see inst/COPYRIGHTS).
+license = 'Apache-2.0 AND MIT'
+
+[dependencies]
+kodama = '0.3'
+linfa = { version = '0.8.1', default-features = false }
+linfa-clustering = { version = '0.8.1', default-features = false }
+# linfa's distance and sampler, so shoal's k-means++ start draws as linfa's.
+linfa-nn = '0.8.1'
+rand = '0.8'
+# energy and e-means are on ndarray 0.17, linfa on 0.16: the alias keeps
+# which is which explicit at every call site.
+ndarray = '0.17'
+ndarray_linfa = { package = 'ndarray', version = '0.16', features = ['rayon'] }
+rand_xoshiro = '0.6'
+rayon = '1'
